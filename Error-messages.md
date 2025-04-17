@@ -62,7 +62,16 @@ If it cannot find it, this error is reported.
 
 ### Incompatible type 
 
-## Inconsistencies 
+## Inconsistency
+
+### Cause
+An inconsistency is reported if the solver cannot find a valuation for variables that is without contradiction. 
+```
+  attribute a: ScalarValues::Real = oneOf(1 .. 2); 
+  assert { a > 2.0 }
+```
+In the above case the contradiction is that ```a``` is bound to a value that is non-deterministically chosen from the range 1..2.
+And, at the same time, it is asserted that a>2.0 
 
 ## Information
 
